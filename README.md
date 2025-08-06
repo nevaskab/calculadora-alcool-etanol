@@ -1,69 +1,34 @@
-# React + TypeScript + Vite
+<h1 align="center">Projeto em React + Typescript utilizando Vite</h1>
+<h4>Projeto desenvolvido para fixação de conteúdo de curso voltado para a utilização de useState.</h4>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Versões: 
+ - NodeJS: v22.17.1
+ - React: v19.1
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Objetivo 🎯
+  A página calcula qual dos dois combustíveis, entre gasolina e álcool, é mais vantajoso baseado nos preços.
 
-## Expanding the ESLint configuration
+  - Cálculo: preço do álcool / preço da gasolina (preço do álcool dividido pelo preço da gasolina)
+  - Resultado:
+    - Maior que 0.7: compensa o uso de gasolina
+    - Menor que 0.7: compensa o uso de álcool
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Observações e possíveis melhorias 📈
+  O cálculo não leva em consideração o tipo do carro (o que afetaria o resultado para carros do tipo flex) e qual o desempenho do mesmo para cada um dos combustíveis.
+  Visando isso, algumas melhorias de código podem ser feitas para:
+  - Aceitar modelos de carro flex
+  - Envolver o desempenho no cálculo
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+<img width="1870" height="909" alt="image" src="https://github.com/user-attachments/assets/de1638ed-923a-4c6d-abdb-0b79c77b02f9" />
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Autor
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+<a><img style="border-radius: 50%;" src="https://avatars.githubusercontent.com/u/133506658?s=400&u=add96d4ebb6071b0473386091845a1509b3de27b&v=4" width="100px;" alt=""/>
+<br />
+Feito por Andressa Martins. Entre em contato <3.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+<a href="mailto:andressa.devsystem@gmail.com"><img alt="Static Badge" src="https://img.shields.io/badge/andressa.devsystem%40gmail.com-black?style=flat&logo=gmail&logoColor=%23EA4335&logoSize=auto&color=EDF2F4"></a>
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
